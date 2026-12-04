@@ -16,6 +16,7 @@ const EquationBlock = lazy(() => import("@/components/editor/equation-block").th
 const QRCodeBlock = lazy(() => import("@/components/editor/code-image-blocks").then((module) => ({ default: module.QRCodeBlock })))
 const BarcodeBlock = lazy(() => import("@/components/editor/code-image-blocks").then((module) => ({ default: module.BarcodeBlock })))
 const LayoutBlock = lazy(() => import("@/components/editor/layout-block").then((module) => ({ default: module.LayoutBlock })))
+const ToolBlock = lazy(() => import("@/components/editor/tool-block").then((module) => ({ default: module.ToolBlock })))
 
 function LazyBlockFallback() {
   return <div className="my-2 h-20 animate-pulse rounded-lg border border-border/60 bg-muted/20" />
@@ -127,6 +128,10 @@ export function QRCodeBlockRenderer({ block, readOnly, autoFocus }: BlockRenderP
 
 export function BarcodeBlockRenderer({ block, readOnly, autoFocus, onUpdate }: BlockRenderProps) {
   return <Suspense fallback={<LazyBlockFallback />}><BarcodeBlock block={block} readOnly={readOnly} autoFocus={autoFocus} onUpdate={onUpdate} /></Suspense>
+}
+
+export function ToolBlockRenderer({ block, readOnly, autoFocus, onUpdate }: BlockRenderProps) {
+  return <Suspense fallback={<LazyBlockFallback />}><ToolBlock block={block} readOnly={readOnly} autoFocus={autoFocus} onUpdate={onUpdate} /></Suspense>
 }
 
 export function RadioGroupBlockRenderer({ block, readOnly, onUpdate }: BlockRenderProps) {

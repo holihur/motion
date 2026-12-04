@@ -66,6 +66,7 @@ var blockTypes = map[string]bool{
 	"form":           true,
 	"map":            true,
 	"poll":           true,
+	"tool":           true,
 	"content":        true,
 }
 
@@ -670,6 +671,15 @@ func (s *Server) saveBlocks(w http.ResponseWriter, r *http.Request) {
 		if b.Type == "poll" {
 			b.Poll = sanitizePoll(b.Poll)
 		}
+		if b.Type == "tool" {
+			b.Tool = sanitizeTool(b.Tool)
+			if b.Tool == nil {
+				b.Tool = &model.ToolData{Kind: "time"}
+			}
+			b.Rich = ""
+		} else {
+			b.Tool = nil
+		}
 		if b.Type == "radioGroup" {
 			b.Input = sanitizeInput(b.Input)
 		}
@@ -818,6 +828,15 @@ func (s *Server) syncBlocks(w http.ResponseWriter, r *http.Request) {
 		}
 		if b.Type == "poll" {
 			b.Poll = sanitizePoll(b.Poll)
+		}
+		if b.Type == "tool" {
+			b.Tool = sanitizeTool(b.Tool)
+			if b.Tool == nil {
+				b.Tool = &model.ToolData{Kind: "time"}
+			}
+			b.Rich = ""
+		} else {
+			b.Tool = nil
 		}
 		if b.Type == "radioGroup" {
 			b.Input = sanitizeInput(b.Input)

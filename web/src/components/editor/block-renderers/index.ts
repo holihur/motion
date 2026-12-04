@@ -37,6 +37,7 @@ import {
   QRCodeBlockRenderer,
   RadioGroupBlockRenderer,
   TocBlockRenderer,
+  ToolBlockRenderer,
   VideoBlockRenderer,
 } from "./content-blocks"
 import {
@@ -92,6 +93,7 @@ const builtInRenderers: Record<BlockType, BlockRenderer> = {
   radioGroup: RadioGroupBlockRenderer,
   form: FormBlockRenderer,
   poll: PollBlockRenderer,
+  tool: ToolBlockRenderer,
   map: MapBlockRenderer,
   image: ImageBlockRenderer,
 

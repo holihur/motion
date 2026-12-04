@@ -47,6 +47,7 @@ export type BlockType =
   | "radioGroup"
   | "switch"
   | "layout"
+  | "tool"
 
 export type TableFilterOp = "contains" | "equals" | "notEquals" | "isEmpty" | "isNotEmpty" | "gt" | "lt" | "gte" | "lte"
 
@@ -195,6 +196,23 @@ export interface MapData {
   provider?: MapProvider
 }
 
+export type ToolKind = "time" | "base64" | "url" | "cipher" | "radix"
+
+/** Persisted state for the small utility (toolbox) block. */
+export interface ToolData {
+  kind: ToolKind
+  /** Last input. Never used for cipher secrets. */
+  input?: string
+  /** Base64 / URL direction. */
+  direction?: "encode" | "decode"
+  /** Cipher direction, kept separate so switching tools never flips it. */
+  cipherDirection?: "encrypt" | "decrypt"
+  /** Base64 URL-safe alphabet without padding. */
+  urlSafe?: boolean
+  /** Radix: base of the input value (2-36). */
+  fromBase?: number
+}
+
 export interface Block {
   id: string
   type: BlockType
@@ -228,6 +246,7 @@ export interface Block {
   layout?: LayoutData
   map?: MapData
   poll?: PollData
+  tool?: ToolData
   translations?: Record<string, string>
   lineNumbers?: boolean
   /** 0 = root. Used by toggles and nested content. */

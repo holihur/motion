@@ -42,6 +42,7 @@ import {
   ScanBarcode,
   ToggleRight,
   Type,
+  Wrench,
 } from "lucide-react"
 import type { BlockType } from "@/lib/types"
 
@@ -74,6 +75,7 @@ export const SLASH_COMMANDS: SlashCommand[] = [
   { type: "map", title: "Map", description: "Embed an interactive map", icon: Map, keywords: "map location address google amap baidu mapbox" },
   { type: "content", title: "Content placeholder", description: "Where page content appears in a layout", icon: RectangleHorizontal, keywords: "layout placeholder content slot" },
   { type: "password", title: "Password area", description: "Hide secrets behind a password", icon: KeyRound, keywords: "password lock secret encrypted credentials area" },
+  { type: "tool", title: "Toolbox", description: "Convert time, Base64, URL, ciphers and number bases", icon: Wrench, keywords: "tool toolbox convert time timestamp unix base64 url encode decode encrypt decrypt cipher aes radix binary hex base 时间 时间戳 转换 base64 编码 解码 加密 解密 进制 二进制 十六进制 小工具 工具" },
   { type: "bookmark", title: "Bookmark", description: "Save a link as a visual card", icon: Bookmark, keywords: "link url bookmark web" },
   { type: "video", title: "Video", description: "Embed a YouTube or Vimeo video", icon: Video, keywords: "video youtube vimeo movie embed" },
   { type: "embed", title: "Embed", description: "Embed any web page inline", icon: Frame, keywords: "iframe embed website frame" },
@@ -125,6 +127,7 @@ export const BLOCK_LABELS: Record<BlockType, string> = {
   jsonVisual: "Flowchart",
   diagram: "Diagram",
   password: "Password area",
+  tool: "Toolbox",
   bookmark: "Bookmark",
   video: "Video",
   embed: "Embed",

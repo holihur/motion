@@ -76,6 +76,7 @@ export function createBlock(type: BlockType = "paragraph"): Block {
     ...(type === "calendar" ? { table: defaultCalendarTable(), language: "month" } : {}),
     ...(type === "columns" ? { table: defaultColumnsTable() } : {}),
     ...(type === "qrcode" ? { language: "280" } : {}),
+    ...(type === "tool" ? { tool: { kind: "time" as const } } : {}),
     ...(type === "barcode" ? { language: "CODE128" } : {}),
     ...(type === "form" ? { form: defaultForm() } : {}),
     ...(type === "radioGroup" ? { input: { options: ["Option 1", "Option 2"], value: "" } } : {}),

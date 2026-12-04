@@ -317,6 +317,15 @@ function PreviewBlock({ block }: { block: Block }) {
       )
     case "diagram":
       return <pre className="overflow-x-auto rounded bg-muted p-2 font-mono text-[10px]">{block.text}</pre>
+    case "tool": {
+      const labels: Record<string, string> = { time: "Time", base64: "Base64", url: "URL", cipher: "Cipher", radix: "Number base" }
+      return (
+        <p className="text-xs text-muted-foreground">
+          🧰 {tr("Toolbox")}
+          {block.tool?.kind ? ` · ${tr(labels[block.tool.kind] ?? "Toolbox")}` : ""}
+        </p>
+      )
+    }
     case "poll": {
       const total = (block.poll?.options ?? []).reduce((sum, o) => sum + (o.votes?.length ?? 0), 0)
       return (

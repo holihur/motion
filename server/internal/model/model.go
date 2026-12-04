@@ -249,6 +249,17 @@ type MapData struct {
 	Provider string  `bson:"provider,omitempty" json:"provider,omitempty"`
 }
 
+// ToolData backs the toolbox block (time / Base64 / URL / cipher / radix).
+// Cipher input is never persisted so plaintext and passphrases stay local.
+type ToolData struct {
+	Kind            string `bson:"kind" json:"kind"`
+	Input           string `bson:"input,omitempty" json:"input,omitempty"`
+	Direction       string `bson:"direction,omitempty" json:"direction,omitempty"`
+	CipherDirection string `bson:"cipherDirection,omitempty" json:"cipherDirection,omitempty"`
+	URLSafe         bool   `bson:"urlSafe,omitempty" json:"urlSafe,omitempty"`
+	FromBase        int    `bson:"fromBase,omitempty" json:"fromBase,omitempty"`
+}
+
 type FormData struct {
 	Title       string      `bson:"title,omitempty" json:"title,omitempty"`
 	Description string      `bson:"description,omitempty" json:"description,omitempty"`
@@ -307,6 +318,7 @@ type Block struct {
 	Layout       *LayoutData       `bson:"layout,omitempty" json:"layout,omitempty"`
 	Map          *MapData          `bson:"map,omitempty" json:"map,omitempty"`
 	Poll         *PollData         `bson:"poll,omitempty" json:"poll,omitempty"`
+	Tool         *ToolData         `bson:"tool,omitempty" json:"tool,omitempty"`
 	Translations map[string]string `bson:"translations,omitempty" json:"translations,omitempty"`
 	LineNumbers  bool              `bson:"lineNumbers,omitempty" json:"lineNumbers,omitempty"`
 	Indent       int               `bson:"indent,omitempty" json:"indent,omitempty"`

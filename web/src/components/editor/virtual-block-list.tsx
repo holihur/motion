@@ -72,6 +72,8 @@ function estimatedHeight(block: Block): number {
       return 320
     case "poll":
       return 240
+    case "tool":
+      return 320
     case "divider":
       return 32
     case "callout":

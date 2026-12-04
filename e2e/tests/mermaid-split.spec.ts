@@ -17,8 +17,12 @@ test("shows Mermaid source and preview side by side", async ({ page, request }) 
 
   await page.goto(`/page/${target.id}`)
   const source = page.locator("[data-mermaid-editor] .cm-editor")
-  await expect(source).toBeVisible()
+  // 默认进入 preview 模式，源码编辑器不显示
   await expect(page.locator(".mermaid-frame svg")).toBeVisible({ timeout: 15_000 })
+  await expect(page.locator("[data-mermaid-editor] .cm-editor")).toHaveCount(0)
+
+  await page.getByRole("button", { name: "Split", exact: true }).click()
+  await expect(source).toBeVisible()
   await expect(page.locator("[data-mermaid-editor]")).toContainText("flowchart")
   await expect(page.locator("[data-mermaid-editor]")).toContainText("-->")
   await expect.poll(async () => {

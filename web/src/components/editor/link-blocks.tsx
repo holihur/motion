@@ -221,7 +221,7 @@ export function ColumnsBlock({
   }
 
   return (
-    <div id={`block-input-${block.id}`} data-block-input tabIndex={0} className="my-2 rounded-xl bg-card p-3 shadow-[var(--shadow-card)]">
+    <div id={`block-input-${block.id}`} data-block-input tabIndex={0} className="my-2 bg-card p-3 transition-shadow hover:shadow-xs">
       <div className="mb-2 flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
         <Columns2 className="size-3" /> {tr("Columns")}
         {!readOnly && (

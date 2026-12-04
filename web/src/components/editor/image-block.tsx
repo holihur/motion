@@ -324,7 +324,7 @@ export function ImageBlock({
         onFocus={onFocus}
         onDragOver={(event) => { if (event.dataTransfer.types.includes("Files")) event.preventDefault() }}
         onDrop={imageDrop}
-        className="my-2 flex flex-col items-center gap-2 rounded-lg border border-dashed border-border bg-muted/20 px-4 py-6 outline-none focus-visible:ring-2 focus-visible:ring-brand/30"
+        className="my-2 flex flex-col items-center gap-2 border border-dashed border-border bg-muted/20 px-4 py-6 outline-none transition-shadow hover:shadow-xs focus-visible:ring-2 focus-visible:ring-brand/30"
       >
         <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
           <ImageIcon className="size-4" /> {tr("Embed an image")}
@@ -392,7 +392,7 @@ export function ImageBlock({
         onFocus={onFocus}
         onDragOver={(event) => { if (event.dataTransfer.types.includes("Files")) event.preventDefault() }}
         onDrop={imageDrop}
-        className="group/image relative my-2 overflow-hidden rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-brand/30"
+        className="group/image relative my-2 overflow-hidden outline-none transition-shadow hover:shadow-xs focus-visible:ring-2 focus-visible:ring-brand/30"
       >
         <div
           ref={imageBoxRef}

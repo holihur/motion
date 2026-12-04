@@ -106,7 +106,7 @@ export function BarcodeBlock({
   }, [value, format])
 
   return (
-    <div id={`block-input-${block.id}`} data-block-input tabIndex={0} className="my-2 overflow-hidden rounded-xl bg-card shadow-[var(--shadow-card)]">
+    <div id={`block-input-${block.id}`} data-block-input tabIndex={0} className="my-2 overflow-hidden bg-card transition-shadow hover:shadow-xs">
       <div className="flex items-center gap-2 border-b border-border/60 px-3 py-2">
         <Barcode className="size-3.5 text-brand" />
         <span className="flex-1 text-[10px] font-medium uppercase tracking-wider text-muted-foreground">{tr("Barcode")}</span>

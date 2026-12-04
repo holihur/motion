@@ -112,7 +112,7 @@ export function PdfBlock({
           }
         }}
         className={cn(
-          "my-2 flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed px-4 py-8 text-center transition",
+          "my-2 flex flex-col items-center justify-center gap-2 border border-dashed px-4 py-8 text-center transition hover:shadow-xs",
           dragging ? "border-brand bg-brand-soft/30" : "border-border bg-muted/15",
           !readOnly && "cursor-pointer hover:border-brand/60 hover:bg-brand-soft/20",
         )}
@@ -150,7 +150,7 @@ export function PdfBlock({
 
   const href = previewSrc || rawUrl
   return (
-    <div className="group relative my-2 overflow-hidden rounded-xl bg-card shadow-sm">
+    <div className="group relative my-2 overflow-hidden bg-card transition-shadow hover:shadow-xs">
       <div className="flex items-center gap-2 border-b bg-muted/40 px-3 py-1.5">
         <span className="flex min-w-0 items-center gap-1.5 text-[11px] font-medium text-muted-foreground">
           <FileUp className="size-3.5 shrink-0" />

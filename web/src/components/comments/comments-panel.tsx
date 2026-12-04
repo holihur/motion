@@ -185,7 +185,7 @@ export function CommentsPanel({
   if (!open) return null
 
   return (
-    <aside aria-label={tr("Comments panel")} data-catch-ignore className="fixed inset-y-0 right-0 z-40 flex w-full max-w-[380px] flex-col border-l bg-background shadow-2xl animate-in slide-in-from-right duration-200 max-md:inset-x-0 max-md:bottom-0 max-md:top-auto max-md:h-[78svh] max-md:max-w-none max-md:rounded-t-2xl max-md:border-l-0 max-md:border-t">
+    <aside aria-label={tr("Comments panel")} data-catch-ignore className="z-40 flex w-full max-w-[380px] shrink-0 flex-col border-l bg-background max-md:fixed max-md:inset-x-0 max-md:bottom-0 max-md:top-auto max-md:z-40 max-md:h-[78svh] max-md:max-w-none max-md:rounded-t-2xl max-md:border-l-0 max-md:border-t max-md:shadow-2xl max-md:animate-in max-md:slide-in-from-right max-md:duration-200">
       <header className="flex h-12 shrink-0 items-center justify-between border-b px-4">
         <div className="flex items-center gap-2 text-sm font-semibold">
           <MessageSquare className="size-4 text-brand" />

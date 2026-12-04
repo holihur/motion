@@ -120,7 +120,7 @@ function LinkPrompt({
       id={`block-input-${block.id}`}
       data-block-input
       tabIndex={0}
-      className="my-2 space-y-2 rounded-xl border border-dashed border-border bg-muted/15 p-3.5 outline-none focus-visible:ring-2 focus-visible:ring-brand/25"
+      className="my-2 space-y-2 border border-dashed border-border bg-muted/15 p-3.5 outline-none transition-shadow hover:shadow-xs focus-visible:ring-2 focus-visible:ring-brand/25"
     >
       <div className="flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground">
         <Icon className="size-3.5" /> {config.label}
@@ -402,7 +402,7 @@ export function EmbedBlock({
     return <LinkPrompt block={block} kind="embed" readOnly={readOnly} autoFocus={autoFocus} onUpdate={(patch) => { onUpdate(patch); setEditing(false) }} />
   }
   return (
-    <div className="group relative my-2 overflow-hidden rounded-xl bg-card shadow-[var(--shadow-card)]">
+    <div className="group relative my-2 overflow-hidden bg-card transition-shadow hover:shadow-xs">
       <div className="flex items-center gap-1.5 border-b border-border/60 px-2.5 py-1.5 text-[10px] text-muted-foreground">
         <Frame className="size-3" /> <span className="truncate">{hostFor(block.url ?? "")}</span>
         <a href={safeHttpUrl(block.url ?? "")?.toString() ?? "#"} target="_blank" rel="noreferrer noopener" className="ml-auto flex items-center gap-1 hover:text-foreground">
@@ -599,7 +599,7 @@ export function TocBlock({
       id={`block-input-${block.id}`}
       data-block-input
       tabIndex={0}
-      className="my-2 rounded-xl bg-card p-3.5 shadow-[var(--shadow-card)]"
+      className="my-2 bg-card p-3.5 transition-shadow hover:shadow-xs"
     >
       <div className="flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground">
         <ListTree className="size-3.5" /> {block.text || tr("Table of contents")}

@@ -378,7 +378,7 @@ export function TableBlockView({
           focusCell(lastRow, lastColumn)
         }
         return (
-          <div className="my-2 overflow-hidden rounded-xl bg-card shadow-[var(--shadow-card)]" onFocus={() => onFocusBlock?.(block.id)}>
+          <div className="my-2 overflow-hidden bg-card transition-shadow hover:shadow-xs" onFocus={() => onFocusBlock?.(block.id)}>
             <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 border-b border-border/60 px-2.5 py-1.5 text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
               <Table2 className="size-3 shrink-0" /> <span className="shrink-0 whitespace-nowrap">{tr("Table")}</span>
               <span className="shrink-0 whitespace-nowrap normal-case tracking-normal text-muted-foreground/60">

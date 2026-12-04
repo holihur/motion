@@ -150,7 +150,7 @@ export function ReferenceBlock({
 
   if (editing) {
     return (
-      <div id={`block-input-${block.id}`} data-block-input tabIndex={0} className="my-2 space-y-2 rounded-xl border border-dashed border-border bg-muted/15 p-3 outline-none focus-visible:ring-2 focus-visible:ring-brand/25">
+      <div id={`block-input-${block.id}`} data-block-input tabIndex={0} className="my-2 space-y-2 border border-dashed border-border bg-muted/15 p-3 outline-none transition-shadow hover:shadow-xs focus-visible:ring-2 focus-visible:ring-brand/25">
         <div className="flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground">
           {synced ? <Repeat2 className="size-3.5" /> : <Link2 className="size-3.5" />}
           {synced ? tr("Synced block") : tr("Reference block")}
@@ -210,7 +210,7 @@ export function ReferenceBlock({
   const preview = blockPreview(sourceBlock)
 
   return (
-    <div className="group/reference my-2 overflow-hidden rounded-xl border border-border/70 bg-card shadow-sm">
+    <div className="group/reference my-2 overflow-hidden border border-border/70 bg-card transition-shadow hover:shadow-xs">
       <div className="flex items-center gap-1.5 border-b border-border/60 bg-muted/30 px-3 py-1.5 text-[11px] text-muted-foreground">
         {synced ? <Repeat2 className="size-3.5 shrink-0 text-brand" /> : <Link2 className="size-3.5 shrink-0 text-brand" />}
         <span className="shrink-0 font-medium text-foreground">{synced ? tr("Synced block") : tr("Reference block")}</span>

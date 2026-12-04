@@ -1872,157 +1872,180 @@ export function PageEditor() {
         </div>
       )}
 
-      <div
-        ref={scrollRef}
-        onDragOver={(event) => { if (event.dataTransfer.types.includes("Files")) event.preventDefault() }}
-        onDrop={(event) => {
-          if (event.dataTransfer.files.length === 0) return
-          event.preventDefault()
-          void uploadAttachments(event.dataTransfer.files)
-        }}
-        className="min-h-0 flex-1 overflow-y-auto thin-scrollbar"
-      >
-        {cover && (
-          <div
-            className="group/cover relative h-40 w-full sm:h-52"
-            style={coverStyle(cover)}
-          >
-            <div className="absolute inset-0 bg-gradient-to-b from-black/5 to-transparent" />
-            {!readOnly && <div className="absolute right-3 top-3 flex items-center gap-1.5 opacity-0 transition-opacity group-hover/cover:opacity-100 focus-within:opacity-100">
-              <CoverPicker value={cover} onSelect={onCoverChange}>
+      <div className="flex min-h-0 flex-1">
+        <div
+          ref={scrollRef}
+          onDragOver={(event) => { if (event.dataTransfer.types.includes("Files")) event.preventDefault() }}
+          onDrop={(event) => {
+            if (event.dataTransfer.files.length === 0) return
+            event.preventDefault()
+            void uploadAttachments(event.dataTransfer.files)
+          }}
+          className="min-h-0 flex-1 overflow-y-auto thin-scrollbar"
+        >
+          {cover && (
+            <div
+              className="group/cover relative h-40 w-full sm:h-52"
+              style={coverStyle(cover)}
+            >
+              <div className="absolute inset-0 bg-gradient-to-b from-black/5 to-transparent" />
+              {!readOnly && <div className="absolute right-3 top-3 flex items-center gap-1.5 opacity-0 transition-opacity group-hover/cover:opacity-100 focus-within:opacity-100">
+                <CoverPicker value={cover} onSelect={onCoverChange}>
+                  <button
+                    type="button"
+                    className="rounded-md bg-background/85 px-2 py-1 text-[11px] font-medium text-foreground shadow-sm backdrop-blur transition hover:bg-background"
+                  >
+                    {tr("Change cover")}
+                  </button>
+                </CoverPicker>
                 <button
                   type="button"
-                  className="rounded-md bg-background/85 px-2 py-1 text-[11px] font-medium text-foreground shadow-sm backdrop-blur transition hover:bg-background"
+                  onClick={() => onCoverChange("")}
+                  className="rounded-md bg-background/85 px-2 py-1 text-[11px] font-medium text-muted-foreground shadow-sm backdrop-blur transition hover:bg-background hover:text-foreground"
                 >
-                  {tr("Change cover")}
+                  {tr("Remove")}
                 </button>
-              </CoverPicker>
-              <button
-                type="button"
-                onClick={() => onCoverChange("")}
-                className="rounded-md bg-background/85 px-2 py-1 text-[11px] font-medium text-muted-foreground shadow-sm backdrop-blur transition hover:bg-background hover:text-foreground"
-              >
-                {tr("Remove")}
-              </button>
-            </div>}
-          </div>
-        )}
+              </div>}
+            </div>
+          )}
 
-        <div data-catch-ignore className={cn("mx-auto w-full px-5 pb-28 sm:px-10", page.width === "full" ? "max-w-none" : page.width === "wide" ? "max-w-7xl" : "max-w-3xl lg:max-w-4xl xl:max-w-5xl 2xl:max-w-6xl", !cover && "pt-6")}>
-          {layoutHeader.length > 0 && (
-            <div className="mb-6 pb-1">
+          <div data-catch-ignore className={cn("mx-auto w-full px-5 pb-28 sm:px-10", page.width === "full" ? "max-w-none" : page.width === "wide" ? "max-w-7xl" : "max-w-3xl lg:max-w-4xl xl:max-w-5xl 2xl:max-w-6xl", !cover && "pt-6")}>
+            {layoutHeader.length > 0 && (
+              <div className="mb-6 pb-1">
+                <BlockEditor
+                  blocks={layoutHeader}
+                  readOnly
+                  onChange={() => undefined}
+                  workspaceId={page.workspaceId}
+                  pageId={layoutPage!.id}
+                  members={members}
+                />
+              </div>
+            )}
+            {page.isLayout && (
+              <div className="mb-6 flex items-start gap-3 rounded-xl bg-brand-soft/25 px-3.5 py-3 text-xs">
+                <span className="mt-0.5 rounded-full bg-brand px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-white">{tr("Layout")}</span>
+                <span className="leading-5 text-muted-foreground">{tr("This page is a layout. Blocks before the Content placeholder become the header; blocks after it become the footer.")}</span>
+              </div>
+            )}
+            <div className={cn("relative z-10 flex items-center gap-2", cover ? "-mt-9 mb-1" : "mt-1")}>
+              {readOnly ? (
+                icon ? <span className="rounded-xl px-1 text-[58px] leading-none">{icon}</span> : null
+              ) : <EmojiPicker value={icon} onSelect={onIconChange}>
+                {icon ? (
+                  <button
+                    type="button"
+                    aria-label={tr("Add icon")}
+                    className="rounded-xl px-1 text-[58px] leading-none transition hover:bg-accent/60"
+                  >
+                    {icon}
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    className="flex items-center gap-1.5 rounded-md px-2 py-1 text-xs text-muted-foreground transition hover:bg-accent hover:text-foreground"
+                  >
+                    <SmilePlus className="size-3.5" /> {tr("Add icon")}
+                  </button>
+                )}
+              </EmojiPicker>}
+              {!cover && !readOnly && (
+                <CoverPicker value={cover} onSelect={onCoverChange}>
+                  <button
+                    type="button"
+                    className="flex items-center gap-1.5 rounded-md px-2 py-1 text-xs text-muted-foreground transition hover:bg-accent hover:text-foreground"
+                  >
+                    <ImagePlus className="size-3.5" /> {tr("Add cover")}
+                  </button>
+                </CoverPicker>
+              )}
+            </div>
+
+            <textarea
+              ref={titleRef}
+              data-editor-title="true"
+              value={title}
+              rows={1}
+              readOnly={readOnly}
+              placeholder={tr("Untitled")}
+              spellCheck={false}
+              onChange={(event) => onTitleChange(event.target.value)}
+              onKeyDown={(event) => {
+                if (isImeKeyEvent(event)) return
+                if (event.key === "Enter" && !event.shiftKey && !readOnly) {
+                  event.preventDefault()
+                  const first = blocks[0]
+                  if (first) {
+                    requestAnimationFrame(() => focusBlockById(first.id, "start"))
+                  }
+                }
+              }}
+              className="mt-2 block w-full resize-none overflow-hidden bg-transparent text-[40px] font-bold leading-[1.15] tracking-[-0.025em] outline-none placeholder:text-muted-foreground/35 sm:text-[44px]"
+            />
+
+            <div className="mt-5">
               <BlockEditor
-                blocks={layoutHeader}
-                readOnly
-                onChange={() => undefined}
+                blocks={blocks}
+                readOnly={readOnly}
+                allowVote={!pageLocked}
+                onHeadings={setOutline}
+                isLayout={Boolean(page.isLayout)}
+                hasContentPlaceholder={blocks.some((block) => block.type === "content")}
+                scrollParentRef={scrollRef}
+                onChange={applyBlocks}
+                onFocusBlock={announceFocus}
+                remoteFocus={remoteFocus}
+                commentCounts={commentCounts}
+                blockComments={blockComments}
+                onOpenComments={() => setCommentsOpen(true)}
+                onCommentsChanged={() => setCommentVersion((value) => value + 1)}
+                onCommentBlock={openBlockComment}
+                breadcrumb={ancestorChain(pages, page.id).map((item) => ({
+                  id: item.id,
+                  title: item.title,
+                  icon: item.icon,
+                }))}
                 workspaceId={page.workspaceId}
-                pageId={layoutPage!.id}
+                pageId={page.id}
                 members={members}
               />
             </div>
-          )}
-          {page.isLayout && (
-            <div className="mb-6 flex items-start gap-3 rounded-xl bg-brand-soft/25 px-3.5 py-3 text-xs">
-              <span className="mt-0.5 rounded-full bg-brand px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-white">{tr("Layout")}</span>
-              <span className="leading-5 text-muted-foreground">{tr("This page is a layout. Blocks before the Content placeholder become the header; blocks after it become the footer.")}</span>
-            </div>
-          )}
-          <div className={cn("relative z-10 flex items-center gap-2", cover ? "-mt-9 mb-1" : "mt-1")}>
-            {readOnly ? (
-              icon ? <span className="rounded-xl px-1 text-[58px] leading-none">{icon}</span> : null
-            ) : <EmojiPicker value={icon} onSelect={onIconChange}>
-              {icon ? (
-                <button
-                  type="button"
-                  aria-label={tr("Add icon")}
-                  className="rounded-xl px-1 text-[58px] leading-none transition hover:bg-accent/60"
-                >
-                  {icon}
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  className="flex items-center gap-1.5 rounded-md px-2 py-1 text-xs text-muted-foreground transition hover:bg-accent hover:text-foreground"
-                >
-                  <SmilePlus className="size-3.5" /> {tr("Add icon")}
-                </button>
-              )}
-            </EmojiPicker>}
-            {!cover && !readOnly && (
-              <CoverPicker value={cover} onSelect={onCoverChange}>
-                <button
-                  type="button"
-                  className="flex items-center gap-1.5 rounded-md px-2 py-1 text-xs text-muted-foreground transition hover:bg-accent hover:text-foreground"
-                >
-                  <ImagePlus className="size-3.5" /> {tr("Add cover")}
-                </button>
-              </CoverPicker>
+            <Backlinks pageId={page.id} />
+            {layoutFooter.length > 0 && (
+              <div className="mt-10 pt-1">
+                <BlockEditor
+                  blocks={layoutFooter}
+                  readOnly
+                  onChange={() => undefined}
+                  workspaceId={page.workspaceId}
+                  pageId={layoutPage!.id}
+                  members={members}
+                />
+              </div>
             )}
           </div>
-
-          <textarea
-            ref={titleRef}
-            data-editor-title="true"
-            value={title}
-            rows={1}
-            readOnly={readOnly}
-            placeholder={tr("Untitled")}
-            spellCheck={false}
-            onChange={(event) => onTitleChange(event.target.value)}
-            onKeyDown={(event) => {
-              if (isImeKeyEvent(event)) return
-              if (event.key === "Enter" && !event.shiftKey && !readOnly) {
-                event.preventDefault()
-                const first = blocks[0]
-                if (first) {
-                  requestAnimationFrame(() => focusBlockById(first.id, "start"))
-                }
-              }
-            }}
-            className="mt-2 block w-full resize-none overflow-hidden bg-transparent text-[40px] font-bold leading-[1.15] tracking-[-0.025em] outline-none placeholder:text-muted-foreground/35 sm:text-[44px]"
-          />
-
-          <div className="mt-5">
-            <BlockEditor
-              blocks={blocks}
-              readOnly={readOnly}
-              allowVote={!pageLocked}
-              onHeadings={setOutline}
-              isLayout={Boolean(page.isLayout)}
-              hasContentPlaceholder={blocks.some((block) => block.type === "content")}
-              scrollParentRef={scrollRef}
-              onChange={applyBlocks}
-              onFocusBlock={announceFocus}
-              remoteFocus={remoteFocus}
-              commentCounts={commentCounts}
-              blockComments={blockComments}
-              onOpenComments={() => setCommentsOpen(true)}
-              onCommentsChanged={() => setCommentVersion((value) => value + 1)}
-              onCommentBlock={openBlockComment}
-              breadcrumb={ancestorChain(pages, page.id).map((item) => ({
-                id: item.id,
-                title: item.title,
-                icon: item.icon,
-              }))}
-              workspaceId={page.workspaceId}
+        </div>
+        {commentsOpen && (
+          <Suspense fallback={null}>
+            <CommentsPanel
+              open
+              onOpenChange={setCommentsOpen}
               pageId={page.id}
               members={members}
+              comments={comments}
+              pageCommentsDisabled={page.pageCommentsDisabled}
+              pageCommentRoles={page.pageCommentRoles}
+              role={page.role}
+              loading={commentsLoading}
+              readOnly={readOnly}
+              hasMore={commentsHasMore}
+              total={commentsTotal}
+              loadingMore={commentsLoadingMore}
+              onLoadMore={() => void loadMoreComments()}
+              onReload={() => setCommentVersion((value) => value + 1)}
             />
-          </div>
-          <Backlinks pageId={page.id} />
-          {layoutFooter.length > 0 && (
-            <div className="mt-10 pt-1">
-              <BlockEditor
-                blocks={layoutFooter}
-                readOnly
-                onChange={() => undefined}
-                workspaceId={page.workspaceId}
-                pageId={layoutPage!.id}
-                members={members}
-              />
-            </div>
-          )}
-        </div>
+          </Suspense>
+        )}
       </div>
 
       {selection && !composerOpen && !readOnly && (
@@ -2088,27 +2111,6 @@ export function PageEditor() {
             workspaceId={page.workspaceId}
             pageTitle={title}
             onUndoRevision={undoAIRevision}
-          />
-        </Suspense>
-      )}
-      {commentsOpen && (
-        <Suspense fallback={null}>
-          <CommentsPanel
-            open
-            onOpenChange={setCommentsOpen}
-            pageId={page.id}
-            members={members}
-            comments={comments}
-            pageCommentsDisabled={page.pageCommentsDisabled}
-            pageCommentRoles={page.pageCommentRoles}
-            role={page.role}
-            loading={commentsLoading}
-            readOnly={readOnly}
-            hasMore={commentsHasMore}
-            total={commentsTotal}
-            loadingMore={commentsLoadingMore}
-            onLoadMore={() => void loadMoreComments()}
-            onReload={() => setCommentVersion((value) => value + 1)}
           />
         </Suspense>
       )}

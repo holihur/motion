@@ -19,7 +19,7 @@ export function DiagramBlockView({
   onUpdate: (patch: Partial<Block>) => void
   onFocusBlock?: (blockId: string) => void
 }) {
-  const [diagramMode, setDiagramMode] = useState<"preview" | "split" | "source">(block.text ? "split" : "source")
+  const [diagramMode, setDiagramMode] = useState<"preview" | "split" | "source">(block.text ? "preview" : "source")
   const [diagramSplit, setDiagramSplit] = useState(() => {
     try {
       const value = Number(localStorage.getItem("motion.mermaid.split"))
@@ -78,7 +78,7 @@ export function DiagramBlockView({
           if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId)
         }
         return (
-          <div className="my-2 overflow-hidden rounded-xl bg-card shadow-[var(--shadow-card)]">
+          <div className="my-2 overflow-hidden bg-card transition-shadow hover:shadow-xs">
             <div className="flex flex-wrap items-center gap-1.5 border-b border-border/60 px-2.5 py-1.5">
               <Network className="size-3 text-muted-foreground" />
               <span className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">

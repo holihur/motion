@@ -24,6 +24,16 @@ import { cn } from "@/lib/utils"
 
 type Mode = "login" | "register"
 
+function OrDivider() {
+  return (
+    <div className="flex items-center gap-3 text-[11px] tracking-wider text-muted-foreground/80">
+      <span className="h-px flex-1 bg-border" />
+      <span>{tr("or")}</span>
+      <span className="h-px flex-1 bg-border" />
+    </div>
+  )
+}
+
 export function AuthPage() {
   const status = useAuthStore((state) => state.status)
   const login = useAuthStore((state) => state.login)
@@ -130,12 +140,12 @@ export function AuthPage() {
             <br />
             <span className="brand-text">{tr("keep moving.")}</span>
           </h1>
-          <p className="mt-5 max-w-md text-[15px] leading-7 text-muted-foreground">
+          <p className="mt-5 max-w-lg text-pretty break-keep text-[15px] leading-7 text-muted-foreground">
             {tr("Motion is a lightweight workspace for notes, docs and the small ideas in between. Beautifully simple, quietly powerful.")}
           </p>
 
           {/* Little product mock */}
-          <div className="relative mt-12 w-full max-w-md">
+          <div className="relative mt-12 w-full">
             <div className="absolute -inset-4 rounded-[28px] bg-gradient-to-br from-brand/10 to-brand-two/10 blur-2xl" />
             <div className="relative rotate-[-1.4deg] rounded-2xl bg-background/90 p-5 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.35)] backdrop-blur">
               <div className="flex items-center gap-2 text-sm font-medium">
@@ -168,12 +178,10 @@ export function AuthPage() {
 
         <div className="relative flex flex-col gap-2 text-xs text-muted-foreground">
           <span>© {new Date().getFullYear()} Motion · AGPL-3.0 · {tr("Self-hosted")}</span>
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted-foreground/80">
+          <div className="flex flex-wrap items-center gap-x-2 text-[11px] text-muted-foreground/80">
             <a href="https://github.com/holihur/motion" target="_blank" rel="noreferrer" className="hover:text-foreground hover:underline">GitHub</a>
             <span className="opacity-30">·</span>
             <span>{tr("Beautifully simple, quietly powerful.")}</span>
-            <span className="opacity-30">·</span>
-            <span>{tr("A calmer place for your thoughts")} — {tr("keep moving.")}</span>
           </div>
         </div>
       </section>
@@ -223,7 +231,7 @@ export function AuthPage() {
                 >
                   {tr("Use another account")}
                 </button>
-                <div className="py-1 text-center text-[11px] uppercase tracking-widest text-muted-foreground">or</div>
+                <OrDivider />
               </div>
             )}
 
@@ -306,7 +314,9 @@ export function AuthPage() {
               </Button>
             </form>
 
-            <div className="my-6 text-center text-[11px] uppercase tracking-widest text-muted-foreground">or</div>
+            <div className="my-6">
+              <OrDivider />
+            </div>
 
             <Button variant="secondary" className="h-10 w-full bg-muted/50" onClick={useDemo} disabled={pending}>
               <span className="text-base leading-none">✨</span>
@@ -327,28 +337,29 @@ export function AuthPage() {
               </button>
             </p>
 
-            <div className="mt-6 rounded-xl bg-muted/35 px-3.5 py-3">
-              <div className="flex items-center justify-center gap-2 text-[11px] font-medium">
-                <span className="shrink-0 whitespace-nowrap rounded bg-brand px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-white">{tr("Tip")}</span>
-                <span className="text-muted-foreground">{tr("Demo account: demo@motion.app · demo1234")} — {tr("Explore the demo workspace")}</span>
-              </div>
-              <div className="mt-1.5 hidden justify-center gap-1.5 text-[10px] text-muted-foreground/70 sm:flex">
-                <span>{tr("Type / to insert any block")}</span>
-                <span className="opacity-30">·</span>
-                <span>{tr("Select text to leave a comment")}</span>
-                <span className="opacity-30">·</span>
-                <span>{tr("Ask Motion AI to summarize or edit")}</span>
+            <div className="mt-6 rounded-xl bg-muted/35 px-4 py-3.5">
+              <div className="flex items-start gap-2.5">
+                <span className="mt-0.5 shrink-0 rounded bg-brand px-1.5 py-0.5 text-[9px] font-semibold tracking-wider text-white">{tr("Tip")}</span>
+                <div className="min-w-0 space-y-1.5">
+                  <p className="text-[11px] font-medium text-muted-foreground">
+                    {tr("Demo account: demo@motion.app · demo1234")}
+                  </p>
+                  <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[10px] text-muted-foreground/70">
+                    <span className="whitespace-nowrap">{tr("Type / to insert any block")}</span>
+                    <span className="opacity-30">·</span>
+                    <span className="whitespace-nowrap">{tr("Select text to leave a comment")}</span>
+                    <span className="opacity-30">·</span>
+                    <span className="whitespace-nowrap">{tr("Ask Motion AI to summarize or edit")}</span>
+                  </div>
+                </div>
               </div>
             </div>
-            <div className="mt-10 flex flex-col items-center gap-2 text-[10px] text-muted-foreground/60">
-              <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
-                <span>© {new Date().getFullYear()} Motion</span>
-                <span className="opacity-30">·</span>
-                <span>{tr("Self-hosted")} · {tr("Open source")} · {tr("Lightweight")}</span>
-                <span className="opacity-30">·</span>
-                <a href="https://github.com/holihur/motion" target="_blank" rel="noreferrer" className="hover:text-foreground hover:underline">GitHub</a>
-              </div>
-              <div className="text-center leading-4">{tr("Motion is a lightweight workspace for notes, docs and the small ideas in between. Beautifully simple, quietly powerful.")}</div>
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[10px] text-muted-foreground/60">
+              <span>© {new Date().getFullYear()} Motion</span>
+              <span className="opacity-30">·</span>
+              <span>{tr("Self-hosted")} · {tr("Open source")} · {tr("Lightweight")}</span>
+              <span className="opacity-30">·</span>
+              <a href="https://github.com/holihur/motion" target="_blank" rel="noreferrer" className="hover:text-foreground hover:underline">GitHub</a>
             </div>
           </div>
         </div>
